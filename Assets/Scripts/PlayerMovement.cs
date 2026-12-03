@@ -6,7 +6,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float movementSpeed = 10f;
     private Rigidbody2D rb;
-    public InputSystem_Actions playerControls; // using new Unity input system
+    private InputSystem_Actions playerControls; // using new Unity input system
     private string currArea = "Grasslands";
     // Tutorial I (Logan) watched: https://www.youtube.com/watch?v=HmXU4dZbaMw (END of the video)
     //

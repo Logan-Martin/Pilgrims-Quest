@@ -9,20 +9,21 @@ public class MainMenu : MonoBehaviour
     //
     public UISFXSystem UISFXSystem;
     //
-    private static Button playButton;
-    private static Button quitGameButton;
+    public GameObject controlsMenuUI;
+    [SerializeField] private Button playButton;
+    [SerializeField] private Button quitGameButton;
+    [SerializeField] private Button controlsButton;
+    [SerializeField] private Button controlsCloseMenuButton;
     // ---- //
     public TeleportSystem teleportSystem;
     //
 
     void Start()
     {
-        playButton = this.transform.GetChild(2).GetComponent<Button>();
-        quitGameButton = this.transform.GetChild(3).GetComponent<Button>();
-
-        //
         playButton.onClick.AddListener(PlayGame);
         quitGameButton.onClick.AddListener(QuitGame);
+        controlsButton.onClick.AddListener(ToggleControlsMenu);
+        controlsCloseMenuButton.onClick.AddListener(ToggleControlsMenu);
     }
 
     public void PlayGame()
@@ -37,5 +38,11 @@ public class MainMenu : MonoBehaviour
     {
         UISFXSystem.PlayUIClickSFX();
         Application.Quit();
+    }
+
+    public void ToggleControlsMenu()
+    {
+        UISFXSystem.PlayUIClickSFX();
+        controlsMenuUI.SetActive(!controlsMenuUI.activeSelf);
     }
 }
