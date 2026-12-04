@@ -141,7 +141,7 @@ public class PlrWandAttackScript : MonoBehaviour
         manaSystemScript.IncrementOrDecrementMana(-cost_FireSpell);
 
         Vector3 mouseCursorToWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        Vector2 vectorToMousePosFromPlr = (Vector2)(mouseCursorToWorldPos - this.transform.position).normalized;
+        Vector2 vectorToMousePosFromPlr = ((Vector2)(mouseCursorToWorldPos - this.transform.position)).normalized;
 
 
         Vector2 spawnPos = (Vector2)this.transform.position + (vectorToMousePosFromPlr * projSpawnAwayFromPlrDistance);
