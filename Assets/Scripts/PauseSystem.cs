@@ -4,18 +4,18 @@ public class PauseSystem : MonoBehaviour
 {
     private bool isGamePaused = true;
     public GameObject pauseMenuUI;
-    //public BGMService backgroundMusicServiceScript;
+    public BGMService backgroundMusicServiceScript;
 
     public void SetGamePausedState(bool state, bool togglePauseMenu)
     {
         isGamePaused = state;
         if (state == true)
         {
-            //backgroundMusicServiceScript.PlayPauseMusic();
+            //backgroundMusicServiceScript.PauseCurrentMusic();
         }
         else
         {
-            //backgroundMusicServiceScript.PlayCurrentAreaMusic();
+            backgroundMusicServiceScript.PlayCurrentAreaMusic();
         }
 
         if (togglePauseMenu)

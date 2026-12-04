@@ -10,7 +10,19 @@ public class BGMService : MonoBehaviour
     public AudioClip cavernAmbience;
     public AudioClip mountainAmbience;
 
-    public void PlayCurrentAreaMusic(string areaGoneTo)
+    public PlayerMovement PlayerMovement_ref;
+
+    public void PlayCurrentAreaMusic()
+    {
+        PlayAreaMusic_ByName(PlayerMovement_ref.GetPlayerCurrentArea());
+    }
+
+    public void PauseCurrentMusic()
+    {
+        backgroundMusicAudioSource.Stop();
+    }
+
+    public void PlayAreaMusic_ByName(string areaGoneTo)
     {
         backgroundMusicAudioSource.Stop();
         //

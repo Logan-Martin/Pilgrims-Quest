@@ -54775,6 +54775,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseSystem
   pauseMenuUI: {fileID: 1373360657}
+  backgroundMusicServiceScript: {fileID: 1761176545}
 --- !u!114 &1761176545
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54793,6 +54794,7 @@ MonoBehaviour:
   grasslandsAmbience: {fileID: 8300000, guid: 64cef2d674c255948aa9c49a95082568, type: 3}
   cavernAmbience: {fileID: 8300000, guid: cdcec8faac822684e80a8f664a353507, type: 3}
   mountainAmbience: {fileID: 8300000, guid: af8aa901cada04c4cb929dc16954cefd, type: 3}
+  PlayerMovement_ref: {fileID: 1475576279}
 --- !u!114 &1761176547
 MonoBehaviour:
   m_ObjectHideFlags: 0
