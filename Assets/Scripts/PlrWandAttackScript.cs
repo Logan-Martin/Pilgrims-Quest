@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public enum All_Magic_Attacks
@@ -29,7 +30,7 @@ public class PlrWandAttackScript : MonoBehaviour
     public ParticleSystem natureParticle; // healing thing for player?
     public GameObject fireAttackGameObj; // projectile
         private float projSpawnAwayFromPlrDistance = 1f;
-        private float projFireSpeed = 2f;
+        private float projFireSpeed = 3f;
     public GameObject playerRef;
     public GameObject waterAttackGameObj; // splash damage thing
     public PauseSystem pauseSystemScript;
@@ -138,10 +139,13 @@ public class PlrWandAttackScript : MonoBehaviour
         print("use FIRE attack!");
         // Location stuff:
         manaSystemScript.IncrementOrDecrementMana(-cost_FireSpell);
-        Vector2 plrMoveDir = plrMovementScript.GetMovementDirection();
-        Vector2 plrMoveDir_NORMALIZED = plrMoveDir.normalized;
-        Vector2 spawnPos = (Vector2)this.transform.position + (plrMoveDir_NORMALIZED * projSpawnAwayFromPlrDistance);
-        float angle = Mathf.Atan2(plrMoveDir.y, plrMoveDir.x) * Mathf.Rad2Deg;
+
+        Vector3 mouseCursorToWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        Vector2 vectorToMousePosFromPlr = (Vector2)(mouseCursorToWorldPos - this.transform.position).normalized;
+
+
+        Vector2 spawnPos = (Vector2)this.transform.position + (vectorToMousePosFromPlr * projSpawnAwayFromPlrDistance);
+        float angle = Mathf.Atan2(vectorToMousePosFromPlr.y, vectorToMousePosFromPlr.x) * Mathf.Rad2Deg;
         Quaternion spawnRot = Quaternion.Euler(0, 0, angle);
 
         // copy / instantiate new fire game obj
@@ -155,7 +159,7 @@ public class PlrWandAttackScript : MonoBehaviour
         copiedObj.GetComponent<HurtEnemyOnContact>().enabled = true;
 
         // apply force over time?
-        copiedObj.GetComponent<Rigidbody2D>().AddForce(plrMoveDir_NORMALIZED * projFireSpeed, ForceMode2D.Impulse);
+        copiedObj.GetComponent<Rigidbody2D>().AddForce(vectorToMousePosFromPlr * projFireSpeed, ForceMode2D.Impulse);
     }
     private void UseWaterAttack()
     {
