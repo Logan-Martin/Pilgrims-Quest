@@ -12,8 +12,10 @@ public class MainMenu : MonoBehaviour
     public GameObject controlsMenuUI;
     [SerializeField] private Button playButton;
     [SerializeField] private Button quitGameButton;
+    [SerializeField] private Button quitGameButton_FromEndingUI;
     [SerializeField] private Button controlsButton;
     [SerializeField] private Button controlsCloseMenuButton;
+    bool firstTimeClickingPlay = true;
     // ---- //
     public TeleportSystem teleportSystem;
     //
@@ -22,6 +24,7 @@ public class MainMenu : MonoBehaviour
     {
         playButton.onClick.AddListener(PlayGame);
         quitGameButton.onClick.AddListener(QuitGame);
+        quitGameButton_FromEndingUI.onClick.AddListener(QuitGame);
         controlsButton.onClick.AddListener(ToggleControlsMenu);
         controlsCloseMenuButton.onClick.AddListener(ToggleControlsMenu);
     }
@@ -31,7 +34,12 @@ public class MainMenu : MonoBehaviour
         UISFXSystem.PlayUIClickSFX();
         mainMenuMusic.Stop();
         pauseSystemScript.SetGamePausedState(false, true);
-        teleportSystem.TeleportPlayerToArea("Grasslands");
+
+        if (firstTimeClickingPlay)
+        {
+            firstTimeClickingPlay = false;
+            teleportSystem.TeleportPlayerToArea("Grasslands");
+        }
     }
 
     public void QuitGame()

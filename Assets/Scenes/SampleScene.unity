@@ -270,7 +270,6 @@ GameObject:
   - component: {fileID: 34373768}
   - component: {fileID: 34373767}
   - component: {fileID: 34373766}
-  - component: {fileID: 34373765}
   - component: {fileID: 34373764}
   m_Layer: 5
   m_Name: EndOfGameUI
@@ -398,27 +397,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &34373765
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 34373762}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4a52bdbdaa419f4ca7e5c853cc2a69c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  pauseSystemScript: {fileID: 1761176544}
-  mainMenuMusic: {fileID: 34373764}
-  UISFXSystem: {fileID: 1761176550}
-  controlsMenuUI: {fileID: 0}
-  playButton: {fileID: 0}
-  quitGameButton: {fileID: 1925896468}
-  controlsButton: {fileID: 0}
-  controlsCloseMenuButton: {fileID: 0}
-  teleportSystem: {fileID: 1761176547}
 --- !u!114 &34373766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51475,7 +51453,6 @@ GameObject:
   - component: {fileID: 1373360661}
   - component: {fileID: 1373360660}
   - component: {fileID: 1373360659}
-  - component: {fileID: 1373360662}
   m_Layer: 5
   m_Name: MainMenuUI
   m_TagString: Untagged
@@ -51574,27 +51551,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 9999
   m_TargetDisplay: 0
---- !u!114 &1373360662
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1373360657}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4a52bdbdaa419f4ca7e5c853cc2a69c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  pauseSystemScript: {fileID: 1761176544}
-  mainMenuMusic: {fileID: 609152810}
-  UISFXSystem: {fileID: 1761176550}
-  controlsMenuUI: {fileID: 482849809}
-  playButton: {fileID: 401674845}
-  quitGameButton: {fileID: 1261082977}
-  controlsButton: {fileID: 921318288}
-  controlsCloseMenuButton: {fileID: 230581108}
-  teleportSystem: {fileID: 1761176547}
 --- !u!1001 &1385743522
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -52160,6 +52116,7 @@ GameObject:
   - component: {fileID: 1475576284}
   - component: {fileID: 1475576285}
   - component: {fileID: 1475576286}
+  - component: {fileID: 1475576288}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -52511,6 +52468,28 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: -0.0625, y: 0.32}
   m_Radius: 0.37
+--- !u!114 &1475576288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1475576278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4a52bdbdaa419f4ca7e5c853cc2a69c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+  pauseSystemScript: {fileID: 1761176544}
+  mainMenuMusic: {fileID: 609152810}
+  UISFXSystem: {fileID: 1761176550}
+  controlsMenuUI: {fileID: 482849809}
+  playButton: {fileID: 401674845}
+  quitGameButton: {fileID: 1261082977}
+  quitGameButton_FromEndingUI: {fileID: 1925896468}
+  controlsButton: {fileID: 921318288}
+  controlsCloseMenuButton: {fileID: 230581108}
+  teleportSystem: {fileID: 1761176547}
 --- !u!1 &1476910636
 GameObject:
   m_ObjectHideFlags: 0

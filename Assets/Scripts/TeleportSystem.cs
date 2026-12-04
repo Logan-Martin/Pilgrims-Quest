@@ -29,6 +29,11 @@ public class TeleportSystem : MonoBehaviour
     }
 
 
+    public void PlayMusic_ShortHand(string areaToGo)
+    {
+        backgroundMusicServiceScript.PlayCurrentAreaMusic(areaToGo);
+    }
+
     public void TeleportPlayerToArea(string areaToGo)
     {
         backgroundMusicServiceScript.PlayCurrentAreaMusic(areaToGo);
