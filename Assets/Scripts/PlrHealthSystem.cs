@@ -42,11 +42,10 @@ public class PlrHealthSystem : MonoBehaviour
     private void HealthUI_UpdateUI()
     {
         float percent1 = HealthUI_CalculatePercentage();
-        Vector3 old = HealthUI_BarRefrence.GetComponent<RectTransform>().localScale;
-        Vector3 newRect = new Vector3(old.x * percent1, old.y, old.z);
+        Vector3 localScale_temp = HealthUI_BarRefrence.GetComponent<RectTransform>().localScale;
+        Vector3 toSet = new Vector3(localScale_temp.x * percent1, localScale_temp.y, localScale_temp.z);
 
-        //Vector3 finalRes = Vector3.Slerp(old, newRect, timeCount);
-        HealthUI_ResourceBarToMove.GetComponent<RectTransform>().transform.localPosition = newRect;
+        HealthUI_ResourceBarToMove.GetComponent<RectTransform>().transform.localScale = toSet;
         //NeedToDoSlerp = true;
     }
 

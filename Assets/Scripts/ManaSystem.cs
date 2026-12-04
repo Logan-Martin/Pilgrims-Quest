@@ -66,7 +66,10 @@ public class ManaSystem : MonoBehaviour
     private void ManaUI_UpdateUI()
     {
         float percent1 = ManaUI_CalculatePercentage();
-        ManaUI_ResourceBarToMove.GetComponent<RectTransform>().transform.localScale = (ManaUI_BarRefrence.GetComponent<RectTransform>().localScale * percent1);
+        Vector3 localScale_temp = ManaUI_BarRefrence.GetComponent<RectTransform>().localScale;
+        Vector3 toSet = new Vector3(localScale_temp.x * percent1, localScale_temp.y, localScale_temp.z);
+
+        ManaUI_ResourceBarToMove.GetComponent<RectTransform>().transform.localScale = toSet;
     }
 
 
