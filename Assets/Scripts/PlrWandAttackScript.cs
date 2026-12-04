@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public enum All_Magic_Attacks
 {
@@ -25,7 +26,7 @@ public class PlrWandAttackScript : MonoBehaviour
 {   
     private All_Magic_Attacks currentMagicAttack = All_Magic_Attacks.Nature;
     // ---- //
-    public GameObject natureAttackGameObj; // healing thing for player?
+    public ParticleSystem natureParticle; // healing thing for player?
     public GameObject fireAttackGameObj; // projectile
         private float projSpawnAwayFromPlrDistance = 1f;
         private float projFireSpeed = 2f;
@@ -35,7 +36,11 @@ public class PlrWandAttackScript : MonoBehaviour
     public PlayerMovement plrMovementScript;
     public GameObject containerForMagicObjs;
     public ManaSystem manaSystemScript;
-    public TextMeshProUGUI currentSpellTEXT_TMP;
+    // --- //
+    public Image SpellUI_ImageToSet;
+    public Sprite SpellIcon_FireAttack;
+    public Sprite SpellIcon_WaterAttack;
+    public Sprite SpellIcon_NatureAttack;
     // ---- //
     public AudioSource sfxAudioSource;
     public AudioClip natureSpellSFX;
@@ -65,15 +70,15 @@ public class PlrWandAttackScript : MonoBehaviour
         {
             case All_Magic_Attacks.Nature:
                 currentMagicAttack = All_Magic_Attacks.Fire;
-                currentSpellTEXT_TMP.text = "Spell: Fire";
+                SpellUI_ImageToSet.sprite = SpellIcon_FireAttack;
                 break;
             case All_Magic_Attacks.Fire:
                 currentMagicAttack = All_Magic_Attacks.Water;
-                currentSpellTEXT_TMP.text = "Spell: Water";
+                SpellUI_ImageToSet.sprite = SpellIcon_WaterAttack;
                 break;
             case All_Magic_Attacks.Water:
                 currentMagicAttack = All_Magic_Attacks.Nature;
-                currentSpellTEXT_TMP.text = "Spell: Nature";
+                SpellUI_ImageToSet.sprite = SpellIcon_NatureAttack;
                 break;
             default:
                 //currentSpellTEXT_TMP.text = "Spell: ERROR";
@@ -116,12 +121,14 @@ public class PlrWandAttackScript : MonoBehaviour
         print("use NATURE attack!");
         manaSystemScript.IncrementOrDecrementMana(-cost_NatureSpell);
         // have SFX
-        // have particle
-        GameObject copiedObj = Instantiate(
-            natureAttackGameObj,
-            playerRef.transform.position,
-            playerRef.transform.rotation,
-            containerForMagicObjs.transform); //  parent (Transform)
+        // have particle:
+        natureParticle.Play();
+
+        //GameObject copiedObj = Instantiate(
+        //    natureAttackGameObj,
+        //    playerRef.transform.position,
+        //    playerRef.transform.rotation,
+        //    containerForMagicObjs.transform); //  parent (Transform)
 
         // sheild player? invulnerability?
         playerRef.GetComponent<PlrHealthSystem>().AddOrSubToHealth(50f);
